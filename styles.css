@@ -1,0 +1,298 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #c4b5fd; /* Light purple */
+    --secondary: #fcd34d; /* Yellow */
+    --accent: #f472b6; /* Pink */
+    --bg-color: #f8fafc; /* Very light gray */
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    --border-color: #000000;
+    
+    --brutal-shadow: 6px 6px 0px #000000;
+    --brutal-shadow-hover: 2px 2px 0px #000000;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(var(--text-muted) 1px, transparent 1px);
+    background-size: 20px 20px;
+    margin: 0;
+}
+
+/* Animations */
+@keyframes popIn {
+    0% { transform: scale(0.95); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* --- Floating Navbar --- */
+.navbar {
+    background: #ffffff !important;
+    border: 3px solid var(--border-color);
+    border-radius: 0;
+    margin: 1.5rem auto;
+    padding: 1rem 2rem;
+    max-width: 95%;
+    box-shadow: var(--brutal-shadow);
+    animation: popIn 0.4s ease forwards;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--text-main) !important;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.nav-link {
+    color: var(--text-main) !important;
+    font-weight: 600;
+    margin: 0 0.5rem;
+    padding: 0.5rem 1rem !important;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    background: var(--secondary);
+    border: 2px solid var(--border-color);
+    box-shadow: 3px 3px 0px var(--border-color);
+    transform: translateY(-2px);
+}
+
+/* --- Glassmorphic Cards & Jumbotron --- */
+.container.mt-5 {
+    animation: popIn 0.5s ease forwards;
+}
+
+.card, .jumbotron {
+    background: #ffffff;
+    border: 3px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: var(--brutal-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translate(2px, 2px);
+    box-shadow: var(--brutal-shadow-hover);
+}
+
+/* --- Vibrant Typography --- */
+.page-title {
+    font-weight: 700;
+    font-size: 2.5rem;
+    color: var(--text-main);
+    text-transform: uppercase;
+    letter-spacing: -1.5px;
+    margin-bottom: 2rem;
+    display: inline-block;
+    background: var(--secondary);
+    padding: 0.5rem 1rem;
+    border: 3px solid var(--border-color);
+    box-shadow: 4px 4px 0px var(--border-color);
+    transform: rotate(-1deg);
+}
+
+/* --- Forms & Inputs --- */
+label, .form-label, .form-check-label {
+    color: var(--text-main);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.form-text {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    font-weight: 500;
+}
+
+.form-control, .form-select {
+    background: #ffffff;
+    border: 3px solid var(--border-color);
+    color: var(--text-main);
+    border-radius: 8px;
+    padding: 0.8rem 1.2rem;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+.form-control:focus, .form-select:focus {
+    background: var(--primary);
+    border-color: var(--border-color);
+    box-shadow: 4px 4px 0px var(--border-color);
+    color: var(--text-main);
+    outline: none;
+}
+
+/* Custom File Input Button */
+.form-control::file-selector-button {
+    background: var(--accent);
+    color: var(--text-main);
+    border: 2px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    margin-right: 1rem;
+    margin-left: -0.5rem;
+    margin-top: -0.3rem;
+    margin-bottom: -0.3rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 2px 2px 0px var(--border-color);
+    transition: all 0.2s ease;
+}
+
+.form-control:hover::file-selector-button {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px var(--border-color);
+}
+
+/* --- Checkboxes & Radios --- */
+.form-check-input {
+    background-color: #ffffff;
+    border: 2px solid var(--border-color);
+    width: 1.2em;
+    height: 1.2em;
+    margin-top: 0.15em;
+    cursor: pointer;
+}
+.form-check-input:checked {
+    background-color: var(--accent);
+    border-color: var(--border-color);
+}
+
+/* --- Buttons --- */
+.btn-primary {
+    background: var(--accent);
+    border: 3px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1rem 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-main);
+    text-transform: uppercase;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    box-shadow: var(--brutal-shadow);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+    background: var(--accent);
+    color: var(--text-main);
+    transform: translate(4px, 4px);
+    box-shadow: var(--brutal-shadow-hover);
+}
+
+.btn-danger {
+    background: #ef4444;
+    border: 3px solid var(--border-color);
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    box-shadow: 4px 4px 0px var(--border-color);
+    transition: all 0.2s ease;
+}
+.btn-danger:hover {
+    background: #dc2626;
+    color: white;
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px var(--border-color);
+}
+
+/* --- Tables --- */
+.table {
+    color: var(--text-main);
+    background: #ffffff;
+    border: 3px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: var(--primary);
+    border-bottom: 3px solid var(--border-color);
+    color: var(--text-main);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    padding: 1rem;
+}
+
+.table tbody tr {
+    border-bottom: 2px solid var(--border-color);
+    transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background: var(--secondary);
+}
+
+.table td {
+    padding: 1rem;
+    vertical-align: middle;
+    border: none;
+}
+
+.thumbnail {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 3px solid var(--border-color);
+    box-shadow: 3px 3px 0px var(--border-color);
+    transition: transform 0.2s ease;
+}
+.thumbnail:hover {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+/* --- Footer --- */
+footer {
+    margin-top: auto;
+    padding: 2.5rem 0;
+    text-align: center;
+    background: #ffffff;
+    border-top: 3px solid var(--border-color);
+    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 12px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+    border-left: 2px solid var(--border-color);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
